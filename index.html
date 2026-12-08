@@ -1,13 +1,23 @@
 <!doctype html>
+<!-- The line above tells the browser this is a modern HTML5 page. -->
+<!-- The whole page. lang="en" says the text is in English. -->
 <html lang="en">
+  <!-- <head> holds information about the page (not shown on it). -->
   <head>
+    <!-- Use UTF-8 so every letter and emoji shows correctly. -->
     <meta charset="UTF-8" />
+    <!-- The small icon shown in the browser tab. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Make the page fit phone screens instead of zooming out. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- The text shown on the browser tab. -->
     <title>Expense Tracker</title>
   </head>
+  <!-- <body> holds everything that is shown on the page. -->
   <body>
+    <!-- An empty box. React draws the whole app inside it. -->
     <div id="root"></div>
+    <!-- Load our JavaScript. type="module" allows "import". -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
