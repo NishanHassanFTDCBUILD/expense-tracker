@@ -1,15 +1,38 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/*
+ * Styles for the Expense Tracker.
+ * A CSS rule = a selector (WHICH elements) + { property: value; } (HOW
+ * they look). ".name" selects elements with className="name".
+ */
 
+/* "*" selects every element. Remove the browser's default spacing, and
+   make width/height include padding and border (easier to size boxes). */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* The whole page: light grey background, dark navy text. */
 body {
   font-family: system-ui, Arial, sans-serif;
   background: #f1f5f9;
   color: #0f172a;
+  /* At least as tall as the screen (vh = % of screen height). */
   min-height: 100vh;
 }
 
-a { color: #4f46e5; text-decoration: none; }
-a:hover { text-decoration: underline; }
+/* Links: indigo, without the default underline... */
+a {
+  color: #4f46e5;
+  text-decoration: none;
+}
 
+/* ...but underlined when the mouse is over them. */
+a:hover {
+  text-decoration: underline;
+}
+
+/* Every button in the app. */
 button {
   padding: 10px 14px;
   border: none;
@@ -17,80 +40,305 @@ button {
   background: #4f46e5;
   color: white;
   font-size: 14px;
+  /* Show the "hand" mouse pointer over buttons. */
   cursor: pointer;
 }
-button:hover { opacity: 0.9; }
 
-input, select {
+/* When the mouse is over a button, make it slightly see-through. */
+button:hover {
+  opacity: 0.9;
+}
+
+/* Text boxes and drop-down lists share one look. */
+input,
+select {
   padding: 10px 12px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-size: 15px;
   background: white;
+  /* Allow them to shrink inside flex rows on small screens. */
   min-width: 0;
 }
 
-/* Navbar */
+/* ===== Navbar ===== */
+
+/* The dark bar at the top. */
 .navbar {
   display: flex;
+  /* App name on the left, links on the right. */
   justify-content: space-between;
   align-items: center;
+  /* On narrow screens, the links move to a second line. */
   flex-wrap: wrap;
   gap: 10px;
   padding: 14px 20px;
   background: #1e1b4b;
   color: white;
 }
-.brand { font-weight: bold; font-size: 18px; }
-.links { display: flex; gap: 6px; }
-.links a { color: #c7d2fe; padding: 6px 12px; border-radius: 6px; }
-.links a:hover { text-decoration: none; background: rgba(255, 255, 255, 0.08); }
-.links a.active { background: #4f46e5; color: white; }
 
-.container { max-width: 720px; margin: 24px auto; padding: 0 16px; }
+/* The app name. */
+.brand {
+  font-weight: bold;
+  font-size: 18px;
+}
 
-/* Summary cards */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.card { background: white; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
-.card span { font-size: 13px; color: #64748b; }
-.card strong { font-size: 20px; }
-.card.balance { border-top: 4px solid #4f46e5; }
-.card.income { border-top: 4px solid #16a34a; }
-.card.expense { border-top: 4px solid #dc2626; }
+/* The group of page links. */
+.links {
+  display: flex;
+  gap: 6px;
+}
 
-/* Panels */
-.panel { background: white; border-radius: 12px; padding: 20px; margin-top: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
-.panel h2 { font-size: 18px; margin-bottom: 14px; }
-.panel-head { display: flex; justify-content: space-between; align-items: baseline; }
-.empty { color: #64748b; text-align: center; padding: 12px 0; }
+/* One page link. */
+.links a {
+  color: #c7d2fe;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
 
-/* Category bars */
-.bar-row { margin-bottom: 12px; }
-.bar-label { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
-.bar-track { background: #e2e8f0; border-radius: 99px; height: 10px; overflow: hidden; }
-.bar-fill { background: #4f46e5; height: 100%; border-radius: 99px; }
+/* Hovering a link: no underline, a faint light background instead. */
+.links a:hover {
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.08);
+}
 
-/* Transactions */
-.tx-list { list-style: none; }
-.tx { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
-.tx-info { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.tx-info span { font-size: 13px; color: #64748b; }
-.amount { font-weight: bold; white-space: nowrap; }
-.plus { color: #16a34a; }
-.minus { color: #dc2626; }
-.delete { background: #fee2e2; color: #dc2626; padding: 4px 10px; }
-.total { margin-top: 12px; text-align: right; color: #475569; font-size: 14px; }
+/* The link of the page that is open. NavLink adds "active" itself. */
+.links a.active {
+  background: #4f46e5;
+  color: white;
+}
 
-/* Filters */
-.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-.filters input { flex: 1; min-width: 160px; }
-.danger-link { background: none; color: #dc2626; padding: 0; }
+/* The centered column that holds each page. */
+.container {
+  max-width: 720px;
+  /* 24px above and below; "auto" left/right centers it. */
+  margin: 24px auto;
+  padding: 0 16px;
+}
 
-/* Add form */
-.tx-form { display: flex; flex-direction: column; gap: 14px; }
-.tx-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #334155; }
-.type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* ===== Summary cards ===== */
+
+/* Three equal columns (1fr = one share of the space). */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* One white card: label above, amount below. */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  /* "column" stacks the children vertically. */
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* The card's small grey label. */
+.card span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* The card's big amount. */
+.card strong {
+  font-size: 20px;
+}
+
+/* A colored line on top of each card: indigo, green and red. */
+.card.balance {
+  border-top: 4px solid #4f46e5;
+}
+
+.card.income {
+  border-top: 4px solid #16a34a;
+}
+
+.card.expense {
+  border-top: 4px solid #dc2626;
+}
+
+/* ===== Panels ===== */
+
+/* A white box that holds one section of a page. */
+.panel {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* A panel's heading. */
+.panel h2 {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+/* A panel's top row: heading left, a link or button right. */
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  /* Line up the text along its bottom (the "baseline"). */
+  align-items: baseline;
+}
+
+/* "Nothing here" messages. */
+.empty {
+  color: #64748b;
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* ===== Category bars ===== */
+
+/* One category: label row plus bar. */
+.bar-row {
+  margin-bottom: 12px;
+}
+
+/* Category name on the left, amount and % on the right. */
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+/* The grey background of a bar. */
+.bar-track {
+  background: #e2e8f0;
+  /* A very large radius makes fully rounded ends. */
+  border-radius: 99px;
+  height: 10px;
+  /* Hide any part of the fill that sticks out. */
+  overflow: hidden;
+}
+
+/* The colored part. Its width is set in the code (e.g. 40%). */
+.bar-fill {
+  background: #4f46e5;
+  height: 100%;
+  border-radius: 99px;
+}
+
+/* ===== Transactions ===== */
+
+/* The list: hide the default bullet points. */
+.tx-list {
+  list-style: none;
+}
+
+/* One transaction row: info, amount, delete button. */
+.tx {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* The title, with category and date stacked below it. */
+.tx-info {
+  /* Fill the free space in the row. */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* The small grey "category · date" line. */
+.tx-info span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* The amount: bold, and never broken over two lines. */
+.amount {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Income amounts are green... */
+.plus {
+  color: #16a34a;
+}
+
+/* ...and expense amounts are red. */
+.minus {
+  color: #dc2626;
+}
+
+/* The small light-red ✕ button. */
+.delete {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 4px 10px;
+}
+
+/* The "Showing x · Net: ..." line under the History list. */
+.total {
+  margin-top: 12px;
+  text-align: right;
+  color: #475569;
+  font-size: 14px;
+}
+
+/* ===== Filters ===== */
+
+/* The search box and drop-downs on the History page. */
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+/* The search box takes the free space, but is at least 160px wide. */
+.filters input {
+  flex: 1;
+  min-width: 160px;
+}
+
+/* A button that looks like a red text link ("Clear all"). */
+.danger-link {
+  background: none;
+  color: #dc2626;
+  padding: 0;
+}
+
+/* ===== Add form ===== */
+
+/* The form fields stacked in one column. */
+.tx-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Each label shows its text above its input. */
+.tx-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #334155;
+}
+
+/* The Expense / Income toggle: two equal columns. */
+.type-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Each toggle option looks like a big outlined button. */
 .type-toggle label {
+  /* Override the column layout above: text in a centered row. */
   flex-direction: row;
   justify-content: center;
   align-items: center;
@@ -99,11 +347,38 @@ input, select {
   border-radius: 8px;
   cursor: pointer;
 }
-.type-toggle input { display: none; }
-.type-toggle .selected.expense { background: #fee2e2; border-color: #dc2626; color: #dc2626; font-weight: bold; }
-.type-toggle .selected.income { background: #dcfce7; border-color: #16a34a; color: #16a34a; font-weight: bold; }
-.form-error { color: #dc2626; font-size: 14px; }
 
+/* Hide the real round radio buttons; the label is clicked instead. */
+.type-toggle input {
+  display: none;
+}
+
+/* The chosen option: red for Expense... */
+.type-toggle .selected.expense {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #dc2626;
+  font-weight: bold;
+}
+
+/* ...and green for Income. */
+.type-toggle .selected.income {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #16a34a;
+  font-weight: bold;
+}
+
+/* The red error message under the form. */
+.form-error {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+/* On screens 560px wide or less (phones), stack the summary cards in
+   one column instead of three. */
 @media (max-width: 560px) {
-  .cards { grid-template-columns: 1fr; }
+  .cards {
+    grid-template-columns: 1fr;
+  }
 }
